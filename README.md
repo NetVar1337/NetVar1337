@@ -1,6 +1,7 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal.png">
-  <img src="assets/terminal.gif" width="900" alt="NetVar terminal boots and draws an ASCII dragon. Focus: reverse engineering and AI agent infrastructure. Evidence over assumptions.">
+  <source type="image/webp" srcset="assets/terminal.webp">
+  <img src="assets/terminal.png" width="900" alt="NetVar terminal boots and draws a moving ASCII dragon. Focus: reverse engineering and AI agent infrastructure. Evidence over assumptions.">
 </picture>
 
 <p align="center">
