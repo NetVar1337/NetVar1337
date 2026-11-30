@@ -1,14 +1,14 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal.png">
-  <source type="image/webp" srcset="assets/terminal-smoke.webp">
-  <img src="assets/terminal.png" width="900" alt="NetVar terminal boots beside an ASCII dragon that breathes fire and smoke. Focus: reverse engineering and AI agent infrastructure. Evidence over assumptions.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal-3d.png">
+  <source type="image/webp" srcset="assets/terminal-3d.webp">
+  <img src="assets/terminal-3d.png" width="900" alt="NetVar terminal boots beside a 3D ASCII dragon that turns, breathes fire, and exhales smoke. Focus: reverse engineering and AI agent infrastructure. Evidence over assumptions.">
 </picture>
 
 <p align="center">
   <a href="#workspace">Workspace</a> ·
   <a href="#upstream">Upstream</a> ·
   <a href="#contact">Contact</a> ·
-  <a href="assets/terminal.png">Still version</a>
+  <a href="assets/terminal-3d.png">Still version</a>
 </p>
 
 I build debuggers and analysis tools for inspecting software, and sandboxes and verification systems for AI agents. I’m based in Norway and founded [Hashward](https://hashward.io/) and co-founded [BitterSecurity](https://bittersecurity.com/).
