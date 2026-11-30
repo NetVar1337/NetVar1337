@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal.png">
-  <source type="image/webp" srcset="assets/terminal-inferno.webp">
+  <source type="image/webp" srcset="assets/terminal-dragon.webp">
   <img src="assets/terminal.png" width="900" alt="NetVar terminal boots beside a fire-breathing ASCII dragon. Focus: reverse engineering and AI agent infrastructure. Evidence over assumptions.">
 </picture>
 
