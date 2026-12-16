@@ -12,13 +12,13 @@
   <rect x="116" y="58" width="194" height="8" rx="4" fill="#22211D"/>
   <rect x="116" y="58" width="47" height="8" rx="4" fill="#DEA584"/>
   <text x="358" y="66" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#B4AEA2">24%</text>
-  <text x="22" y="88" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#F2EFE8">C++</text>
+  <text x="22" y="88" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#F2EFE8">Python</text>
   <rect x="116" y="80" width="194" height="8" rx="4" fill="#22211D"/>
-  <rect x="116" y="80" width="44" height="8" rx="4" fill="#00599C"/>
+  <rect x="116" y="80" width="44" height="8" rx="4" fill="#3776AB"/>
   <text x="358" y="88" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#B4AEA2">23%</text>
-  <text x="22" y="110" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#F2EFE8">Python</text>
+  <text x="22" y="110" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#F2EFE8">C++</text>
   <rect x="116" y="102" width="194" height="8" rx="4" fill="#22211D"/>
-  <rect x="116" y="102" width="44" height="8" rx="4" fill="#3776AB"/>
+  <rect x="116" y="102" width="44" height="8" rx="4" fill="#00599C"/>
   <text x="358" y="110" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#B4AEA2">23%</text>
   <text x="22" y="132" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#F2EFE8">TypeScript</text>
   <rect x="116" y="124" width="194" height="8" rx="4" fill="#22211D"/>
