@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="226" viewBox="0 0 432 226" shape-rendering="crispEdges">
+  <title>Browser window with a chat sidebar</title>
+  <defs>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path fill="#42635e" d="M12 10h1v1h-1z"/>
+    </pattern>
+  </defs>
+  <path fill="#101f25" d="M0 0h432v226H0z"/>
+  <path fill="url(#grid)" d="M0 0h432v226H0z"/>
+  <g fill="none" stroke-width="2">
+    <path stroke="#42635e" d="M14 25V14h11m382 0h11v11M14 201v11h11m382 0h11v-11"/>
+    <path fill="#142a2e" stroke="#6e9a87" d="M91 44h250l5 5v128l-5 5H91l-5-5V49z"/>
+    <path fill="#203e3e" stroke="#6e9a87" d="M86 74h64l6-18h65l6 18h119"/>
+    <path stroke="#6e9a87" d="M253 74v108"/>
+    <path fill="#203e3e" stroke="#42635e" d="M107 95h125v36H107z"/>
+  </g>
+  <path fill="#b8d2ba" d="M102 57h6v6h-6zm14 0h6v6h-6zm14 0h6v6h-6z"/>
+  <path fill="#6e9a87" d="M107 144h107v4H107zm0 13h74v4h-74z"/>
+  <path fill="none" stroke="#b8d2ba" stroke-width="3" d="m153 106-8 7 8 7m33-14 8 7-8 7m-13-16-7 18"/>
+  <path fill="#665440" stroke="#e6bb7c" stroke-width="3" d="M274 99h51l4 4v29l-4 4h-31l-15 14v-14h-5l-4-4v-29z"/>
+  <path fill="#e6bb7c" d="M284 115h5v5h-5zm13 0h5v5h-5zm13 0h5v5h-5z"/>
+</svg>
