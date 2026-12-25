@@ -10,7 +10,14 @@
 
 I’m **M.H.**, a security researcher and developer in Norway. I reverse engineer Windows internals and build infrastructure for AI agents.
 
-I founded [Hashward](https://github.com/hashward-io), which audits smart contracts, and co-founded [BitterSecurity](https://bittersecurity.com/), where I’ve merged [nearly 300 PRs](https://github.com/BitterSecurity/Decepticon/pulls?q=is%3Apr+is%3Amerged+author%3ANetVar1337) into [Decepticon](https://github.com/BitterSecurity/Decepticon), an autonomous red-team agent.
+I founded [Hashward](https://github.com/hashward-io), which audits smart contracts, and co-founded [BitterSecurity](https://bittersecurity.com/), where I’ve merged [300 PRs](https://github.com/BitterSecurity/Decepticon/pulls?q=is%3Apr+is%3Amerged+author%3ANetVar1337) into [Decepticon](https://github.com/BitterSecurity/Decepticon), an autonomous red-team agent.
+
+## Tech stack
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
+  <img src="./assets/stack.svg" width="100%" alt="Languages: C++, C, Rust, Python, TypeScript, JavaScript, Go, Solidity. Reverse engineering: Windows, x64 assembly, IDA Pro, x64dbg, Unicorn, Zydis, AFL++, CMake. Agents and infrastructure: MCP, LangGraph, Docker, WireGuard, Linux, Node.js, SQLite, GitHub Actions.">
+</picture>
 
 ## Selected projects
 
@@ -47,5 +54,12 @@ I founded [Hashward](https://github.com/hashward-io), which audits smart contrac
 - **[Claude Code Action](https://github.com/anthropics/claude-code-action/pull/1055)** — Preserved flags after comment lines in `claude_args`.
 
 [All merged PRs →](https://github.com/search?q=author%3ANetVar1337+is%3Amerged&type=pullrequests)
+
+## The last year
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
+  <img src="./assets/activity.svg" width="100%" alt="My weekly GitHub contributions over the last year, drawn as a mountain ridge above a fjord.">
+</picture>
 
 Open to security research and tooling work. Message me [on X](https://x.com/NetVar1337).

@@ -420,6 +420,82 @@ def render_shipped(readme: str, prs: list[dict]) -> str:
     return readme[:start + len(SHIPPED_START)] + "\n" + "\n".join(lines) + "\n" + readme[end:]
 
 
+# --- activity ridge (assets/activity.svg, assets/activity-mobile.svg) ---------
+def collect_activity() -> dict:
+    cal = graphql(f'''query {{ user(login:"{OWNER}") {{ contributionsCollection {{
+        contributionCalendar {{ totalContributions weeks {{ firstDay
+        contributionDays {{ contributionCount }} }} }} }} }} }}''')["user"]["contributionsCollection"]["contributionCalendar"]
+    since = cal["weeks"][0]["firstDay"]
+    merged = graphql(f'''query {{ search(query:"author:{OWNER} is:pr is:merged is:public merged:>={since}",
+        type:ISSUE) {{ issueCount }} }}''')["search"]["issueCount"]
+    weeks = [(w["firstDay"], sum(d["contributionCount"] for d in w["contributionDays"])) for w in cal["weeks"]]
+    return {"total": cal["totalContributions"], "merged": merged, "weeks": weeks}
+
+
+def render_activity(a: dict, w: int, h: int, big: int, small: int, month_step: int) -> str:
+    """Draw weekly contributions as a mountain ridge mirrored in water.
+
+    Heights use a square-root scale so quiet weeks stay visible beside busy ones.
+    """
+    weeks = a["weeks"]
+    counts = [n for _, n in weeks]
+    peak = max(counts) or 1
+    shore, top = h * .74, big + small + 90
+    step = w / (len(weeks) - 1)
+    pts = [(i * step, shore - 5 - (shore - top) * (n / peak) ** .5) for i, n in enumerate(counts)]
+    ridge = " ".join(f"L{x:.1f} {y:.1f}" for x, y in pts)
+    land = f"M0 {shore:.1f} {ridge} L{w} {shore:.1f}Z"
+    line = "M" + ridge[1:]
+    # shade the lee side of each summit, down to the next valley
+    shade, i = "", 0
+    while i < len(pts) - 1:
+        j = i
+        while j < len(pts) - 1 and pts[j + 1][1] > pts[j][1]:
+            j += 1
+        if j > i:
+            (x0, y0), (x1, _) = pts[i], pts[j]
+            slope = "".join(f"L{x:.1f} {y:.1f}" for x, y in pts[i + 1:j + 1])
+            shade += f"M{x0:.1f} {y0:.1f}{slope}V{shore:.1f}H{x0 + (x1 - x0) * .45:.1f}L{x0 - step * .12:.1f} {(y0 + shore) / 2:.1f}Z"
+        i = max(j, i + 1)
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    aria = (f"{a['total']:,} contributions in the last year, {a['merged']:,} public pull requests merged in that time, "
+            f"{peak:,} contributions in the busiest week")
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{aria}">',
+        '<defs><clipPath id="card"><rect width="%d" height="%d" rx="16"/></clipPath>' % (w, h),
+        f'<linearGradient id="rock" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{shore:.0f}">'
+        '<stop stop-color="#D9D2BD"/><stop offset=".3" stop-color="#5F7F7B"/><stop offset="1" stop-color="#14363A"/></linearGradient></defs>',
+        f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="#07131A"/>',
+        f'<path d="{land}" fill="url(#rock)"/><path d="{shade}" fill="#07131A" fill-opacity=".38"/>',
+        f'<path d="{line}" fill="none" stroke="#F3EAD7" stroke-width="2" stroke-linejoin="round"/>',
+        f'<rect y="{shore:.1f}" width="{w}" height="{h - shore:.1f}" fill="#081C24"/>',
+        f'<path d="{land}" fill="url(#rock)" opacity=".22" transform="translate(0 {shore * 1.35:.1f}) scale(1 -.35)"/>',
+        f'<path d="M0 {shore:.1f}H{w}" stroke="#E5AE68" stroke-opacity=".55" stroke-width="2"/></g>',
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="none" stroke="#1E3B40" stroke-width="2"/>',
+    ]
+    for i, (value, label) in enumerate(((a["total"], "contributions"), (a["merged"], "PRs merged"), (peak, "best week"))):
+        x = 40 + i * (w - 80) / 3
+        out.append(f'<text x="{x:.0f}" y="{30 + big}" font-family="Georgia, serif" font-size="{big}" fill="#F3EAD7">{value:,}</text>'
+                   f'<text x="{x:.0f}" y="{44 + big + small}" font-family="{mono}" font-size="{small}" fill="#9DB3AC">{label}</text>')
+    seen, shown = weeks[0][0][:7], 0
+    for i, (day, _) in enumerate(weeks):
+        if day[:7] != seen:
+            seen = day[:7]
+            if shown % month_step == 0 and i * step < w - 30:
+                name = datetime.strptime(day, "%Y-%m-%d").strftime("%b")
+                out.append(f'<text x="{i * step:.0f}" y="{h - 22}" text-anchor="middle" font-family="{mono}" '
+                           f'font-size="{small}" fill="#9DB3AC">{name}</text>')
+            shown += 1
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def write_activity() -> None:
+    a = collect_activity()
+    (ASSETS / "activity.svg").write_text(render_activity(a, 1440, 460, 64, 22, 1), encoding="utf-8", newline="\n")
+    (ASSETS / "activity-mobile.svg").write_text(render_activity(a, 760, 460, 54, 25, 2), encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     ASSETS.mkdir(parents=True, exist_ok=True)
     repos = collect_repos()
@@ -430,6 +506,7 @@ def main() -> int:
     (ASSETS / "langs.svg").write_text(render_langs(langs, stats), encoding="utf-8")
     (ASSETS / "stars.svg").write_text(render_stars_badge(stats), encoding="utf-8")
     (ASSETS / "followers.svg").write_text(render_followers_badge(stats), encoding="utf-8")
+    write_activity()
     header = ASSETS / "dark_mode.svg"
     header.write_text(render_header(header.read_text(encoding="utf-8"), stats), encoding="utf-8")
     readme = ROOT / "README.md"
