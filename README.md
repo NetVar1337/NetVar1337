@@ -16,7 +16,7 @@ I founded [Hashward](https://github.com/hashward-io), which audits smart contrac
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
-  <img src="./assets/stack.svg" width="100%" alt="Languages: C++, C, Rust, Python, TypeScript, JavaScript, Go, Solidity. Reverse engineering: Windows, x64 assembly, IDA Pro, x64dbg, Unicorn, Zydis, AFL++, CMake. Agents and infrastructure: MCP, LangGraph, Docker, WireGuard, Linux, Node.js, SQLite, GitHub Actions.">
+  <img src="./assets/stack.svg" width="100%" alt="Languages: C++, C, Rust, Python, TypeScript, JavaScript, Go, Solidity. Reverse engineering: IDA Pro, Ghidra, Binary Ninja, x64dbg, Unicorn, Zydis, AFL++, Windows, x64 assembly, CMake. Agents and infrastructure: MCP, LangGraph, Docker, WireGuard, Linux, Node.js, SQLite, GitHub Actions.">
 </picture>
 
 ## Selected projects

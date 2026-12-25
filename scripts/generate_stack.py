@@ -33,10 +33,11 @@ STACK = [
         ("Go", "go", "#29BEE6"), ("Solidity", "solidity", "#B9BDD6"),
     ]),
     ("Reverse engineering", [
-        ("Windows", "windows", "#3FA9F5"), ("Assembly", "x64", AMBER),
-        ("IDA Pro", "IDA", FG), ("x64dbg", "dbg", "#E8796B"),
+        ("IDA Pro", "IDA", FG), ("Ghidra", "GH", "#F0655A"),
+        ("Binary Ninja", "BN", "#6FC3DF"), ("x64dbg", "dbg", "#E8796B"),
         ("Unicorn", "UC", "#C49BEA"), ("Zydis", "Zy", "#FF9A6B"),
-        ("AFL++", "AFL", "#8FD694"), ("CMake", "cmake", "#6FA8DC"),
+        ("AFL++", "AFL", "#8FD694"), ("Windows", "windows", "#3FA9F5"),
+        ("Assembly", "x64", AMBER), ("CMake", "cmake", "#6FA8DC"),
     ]),
     ("Agents & infrastructure", [
         ("MCP", "modelcontextprotocol", FG), ("LangGraph", "langchain", "#7FC8B4"),
@@ -59,25 +60,28 @@ def glyph(icon: str, colour: str, cx: float, cy: float, size: float) -> str:
 
 def render(width: int, cols: int, tile_h: int, icon: int, font: int, head: int) -> str:
     pad, gap = 40, 16
-    tile_w = (width - 2 * pad - (cols - 1) * gap) / cols
     body, y, n = [], pad, 0
     for title, items in STACK:
         body.append(f'<path d="M{pad} {y + head * .5:g}h36" stroke="{AMBER}" stroke-width="3"/>'
                     f'<text x="{pad + 50}" y="{y + head * .85:g}" font-family="{MONO}" font-size="{head}" '
                     f'font-weight="600" fill="{FG}">{escape(title)}</text>')
         y += head + 22
-        for i, (label, mark, colour) in enumerate(items):
-            x, ty = pad + (i % cols) * (tile_w + gap), y + (i // cols) * (tile_h + gap)
+        # balance the rows so no section ends in a stray tile or two
+        rows = -(-len(items) // cols)
+        sizes = [(len(items) + r) // rows for r in range(rows)]
+        cells = [(r, c, size) for r, size in enumerate(sizes) for c in range(size)]
+        for (label, mark, colour), (row, col, size) in zip(items, cells):
+            tile_w = (width - 2 * pad - (size - 1) * gap) / size
+            x, ty = pad + col * (tile_w + gap), y + row * (tile_h + gap)
             cx = x + tile_w / 2
             body.append(
                 f'<rect x="{x:g}" y="{ty}" width="{tile_w:g}" height="{tile_h}" rx="12" fill="{TILE}" stroke="{STROKE}" stroke-width="2"/>'
-                f'<rect class="lamp" style="animation-delay:{(i % cols) * .45 + .15 * (n // cols):g}s" x="{x:g}" y="{ty}" '
+                f'<rect class="lamp" style="animation-delay:{col * .45 + .15 * (n // cols):g}s" x="{x:g}" y="{ty}" '
                 f'width="{tile_w:g}" height="{tile_h}" rx="12" fill="{AMBER}" fill-opacity=".07" stroke="{AMBER}" stroke-width="2"/>'
                 + glyph(mark, colour, cx, ty + tile_h * .4, icon)
                 + f'<text x="{cx:g}" y="{ty + tile_h - 20}" text-anchor="middle" font-family="{MONO}" '
                   f'font-size="{font}" fill="{MUTED}">{escape(label)}</text>')
             n += 1
-        rows = -(-len(items) // cols)
         y += rows * tile_h + (rows - 1) * gap + 40
     height = y
     desc = "; ".join(f"{t}: {', '.join(i[0] for i in items)}" for t, items in STACK)
